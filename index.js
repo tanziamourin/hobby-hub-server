@@ -24,7 +24,7 @@ async function run() {
 
     const groupsCollection = client.db('hobbyHubDB').collection('groups');
 const joinedCollection = client.db('hobbyHubDB').collection('joinedGroups');
-// const usersCollection = client.db('hobbyHubDB').collection('users');
+
     
     // Routes go here AFTER the connection
     app.post('/groups', async (req, res) => {
@@ -82,14 +82,7 @@ const joinedCollection = client.db('hobbyHubDB').collection('joinedGroups');
       res.send(result);
     });
 
-    // User api
-    // app.post('/users' , async(req , res)=>{
-    //   const userProfile = req.body;
-    //   console.log(userProfile)
-    //   const result = await usersCollection.insertOne(userProfile);
-    //   res.send(result);
-    // })
-    
+
     app.post('/joinedGroups', async (req, res) => {
       try {
         const joinedInfo = req.body;
