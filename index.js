@@ -12,7 +12,11 @@ const uri = process.env.MONGO_URI;
 app.use(cors());
 app.use(express.json());
 
-const client = new MongoClient(uri);
+const client = new MongoClient(uri,{
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+  family: 4,
+});
 
 
 
