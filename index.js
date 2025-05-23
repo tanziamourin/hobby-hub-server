@@ -40,12 +40,12 @@ async function run() {
           .json({ error: "Failed to create group", details: error.message });
       }
     });
-
+// Handles requests , fetches data and send json response 
     app.get("/groups", async (req, res) => {
       const result = await groupsCollection.find().toArray();
       res.send(result);
     });
-
+// get id 
     app.get("/groups/:id", async (req, res) => {
       const id = req.params.id;
       const result = await groupsCollection.findOne({ _id: new ObjectId(id) });
@@ -69,7 +69,7 @@ async function run() {
       );
       res.send(result);
     });
-
+// handle my groups request 
     app.get("/myGroups", async (req, res) => {
       const email = req.query.email;
       if (!email) return res.status(400).send({ error: "Email is required" });
