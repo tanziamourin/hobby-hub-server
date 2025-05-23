@@ -22,7 +22,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     await client.connect();
-    console.log("✅ Connected to MongoDB");
+    console.log("Connected to MongoDB");
 
     const groupsCollection = client.db("hobbyHubDB").collection("groups");
     const joinedCollection = client.db("hobbyHubDB").collection("joinedGroups");
