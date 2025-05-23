@@ -99,11 +99,11 @@ const joinedCollection = client.db('hobbyHubDB').collection('joinedGroups');
 
 });
     app.listen(port, () => {
-      console.log(`🚀 Server is running on port ${port}`);
+      console.log(`Server is running on port ${port}`);
     });
 
   } catch (err) {
-    console.error('❌ MongoDB connection failed:', err.message);
+    console.error('MongoDB connection failed:', err.message);
     process.exit(1);
   }
 }
