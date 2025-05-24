@@ -9,12 +9,13 @@ const app = express();
 const port = process.env.PORT || 5000;
 const uri = process.env.MONGO_URI;
 
-app.use(cors());
+app.use(cors({
+  origin: 'https://hobby-hub-e938f.web.app'
+}));
 app.use(express.json());
 
 const client = new MongoClient(uri, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
+ 
   family: 4,
 });
 
